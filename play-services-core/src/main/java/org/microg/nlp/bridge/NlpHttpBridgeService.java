@@ -95,7 +95,28 @@ public class NlpHttpBridgeService extends LifecycleService {
         // Note: client.getLastLocation() is a Kotlin suspend function in the original code.
         // It is bridged here with a background thread; adapt to a blocking or callback API if available.
         new Thread(() -> {
-            Location last = client.getLastLocation();
+            final Location[] lastHolder = new Location[1];
+            final java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(1);
+            client.getLastLocation(new Bundle(), new kotlin.coroutines.Continuation<Location>() {
+                @androidx.annotation.NonNull
+                @Override
+                public kotlin.coroutines.CoroutineContext getContext() {
+                    return kotlin.coroutines.EmptyCoroutineContext.INSTANCE;
+                }
+                @Override
+                public void resumeWith(@androidx.annotation.NonNull Object result) {
+                    if (result instanceof Location) {
+                        lastHolder[0] = (Location) result;
+                    }
+                    latch.countDown();
+                }
+            });
+            try {
+                latch.await(2, java.util.concurrent.TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            Location last = lastHolder[0];
             if (last != null) {
                 lastLocation = last;
             }
