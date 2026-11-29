@@ -58,8 +58,22 @@ public class NlpHttpBridgeService extends LifecycleService {
                 Bundle extras = new Bundle();
                 extras.putString("packageName", getPackageName());
                 client.updateLocationRequest(
-                        new LocationRequest(nlpListener, 1000L, 1, id),
-                        extras
+                    new LocationRequest(nlpListener, 1000L, 1, id),
+                    extras,
+                    new kotlin.coroutines.Continuation<kotlin.Unit>() {
+                        @androidx.annotation.NonNull
+                        @Override
+                        public kotlin.coroutines.CoroutineContext getContext() {
+                            return kotlin.coroutines.EmptyCoroutineContext.INSTANCE;
+                        }
+
+                        @Override
+                        public void resumeWith(@androidx.annotation.NonNull Object result) {
+                            if (result instanceof kotlin.Result.Failure) {
+                                android.util.Log.e("NlpHttpBridge", "error on sending", ((kotlin.Result.Failure) result).exception);
+                            }
+                        }
+                    }
                 );
             }
 
