@@ -29,6 +29,11 @@ public class IchnaeaHttpServer extends NanoHTTPD {
     }
 
     @Override
+    protected boolean useGzipWhenAccepted(Response r) {
+        return false;
+    }
+
+    @Override
     public Response serve(IHTTPSession session) {
         String uri = session.getUri();
         Method method = session.getMethod();
@@ -65,7 +70,7 @@ public class IchnaeaHttpServer extends NanoHTTPD {
         });
 
         try {
-            latch.await(4, TimeUnit.SECONDS);
+            latch.await(60, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
