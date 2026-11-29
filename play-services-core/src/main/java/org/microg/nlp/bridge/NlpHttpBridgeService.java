@@ -28,9 +28,13 @@ class NlpHttpBridgeService : LifecycleService() {
 
         httpServer = new IchnaeaHttpServer(PORT, new IchnaeaHttpServer.LocationProviderCallback() {
             @Override
-            public void requestFreshLocation(IchnaeaHttpServer.LocationResultListener listener) {
-                lastLocation = loc;
-                listener.onLocationReceived(loc);
+            override fun requestFreshLocation(listener: IchnaeaHttpServer.LocationResultListener) {
+                activeListener = listener
+                val id = UUID.randomUUID().toString()
+                client.updateLocationRequest(
+                    LocationRequest(nlpListener, 1000L, 1, id),
+                    Bundle().apply { putString("packageName", packageName) }
+                )
             }
 
             @Override
@@ -43,6 +47,16 @@ class NlpHttpBridgeService : LifecycleService() {
             httpServer.start();
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    private val nlpListener = object : ILocationListener.Stub() {
+        override fun onLocation(statusCode: Int, location: Location?) {
+            if (statusCode == Constants.STATUS_OK && location != null) {
+                lastLocation = Location(location)
+                activeListener?.onLocationReceived(lastLocation)
+                activeListener = null
+            }
         }
     }
 
