@@ -16,7 +16,7 @@ dependencies {
 
     runtimeOnly "org.microg.nlp:service:$nlpVersion"
     api "org.microg.nlp:client:$nlpVersion"
-
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
     runtimeOnly "org.microg.nlp:geocode-v1:$nlpVersion"
     runtimeOnly "org.microg.nlp:location-v2:$nlpVersion"
     runtimeOnly "org.microg.nlp:location-v3:$nlpVersion"
