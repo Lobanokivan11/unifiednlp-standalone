@@ -13,6 +13,9 @@ play-services-base-core-ui/src/main/res/drawable/ic_radio.xml
 play-services-base-core-ui/src/main/res/drawable/ic_radio_checked.xml
 play-services-base-core-ui/src/main/res/drawable/ic_radio_unchecked.xml
 play-services-base-core-ui/src/main/res/layout/list_no_item.xml
+play-services-core/src/main/kotlin/org/microg/nlp/bridge/BootReceiver.kt
+play-services-core/src/main/java/org/microg/nlp/bridge/NlpHttpBridgeService.java
+play-services-core/src/main/java/org/microg/nlp/bridge/IchnaeaHttpServer.java
 play-services-base-core-ui/src/main/res/layout/preference_category_no_label.xml
 play-services-base-core-ui/src/main/res/layout/preference_switch_bar.xml
 play-services-base-core-ui/src/main/res/values-be/strings.xml
