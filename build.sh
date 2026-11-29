@@ -236,11 +236,7 @@ ret=0
 {
     rm -rf play-services-core/build
 
-    for file in $SRCS; do
-        install -Dc "$file" "$TMPDIR/$file"
-    done
-
-    cp -R gradle "$TMPDIR/"
+    cp -R . "$TMPDIR/"
 
     (
         cd "$TMPDIR"
