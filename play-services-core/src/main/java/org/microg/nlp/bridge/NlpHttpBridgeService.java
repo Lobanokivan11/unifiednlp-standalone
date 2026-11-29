@@ -64,7 +64,7 @@ public class NlpHttpBridgeService extends Service {
         Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setContentTitle("UnifiedNlp HTTP Bridge is working")
                 .setContentText("Port 127.0.0.1:" + PORT)
-                .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                .setSmallIcon(android.R.drawable.ic_map_marker)
                 .setPriority(NotificationCompat.PRIORITY_MIN)
                 .build();
 
