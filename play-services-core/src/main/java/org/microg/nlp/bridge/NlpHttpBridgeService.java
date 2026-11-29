@@ -44,8 +44,11 @@ public class NlpHttpBridgeService extends Service {
         }
     }
 
-    private void initUnifiedNlpBackends() {
-        
+    private fun initUnifiedNlpBackends() {
+        client = LocationClient(this, lifecycle)
+        lifecycleScope.launch {
+            client.getLastLocation()?.let { lastLocation = it }
+        }
     }
 
     private void startForegroundNotification() {
