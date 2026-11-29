@@ -244,7 +244,7 @@ ret=0
 
         echo 'org.gradle.jvmargs=-Xmx2048m -XX:+HeapDumpOnOutOfMemoryError' \
             >> gradle.properties
-        gradle --no-daemon :play-services-core:build
+        ./gradlew --no-daemon :play-services-core:build
     )
 } || ret=$?
 
