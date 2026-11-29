@@ -11,8 +11,10 @@ import android.os.IBinder;
 import androidx.core.app.NotificationCompat;
 import java.io.IOException;
 
-public class NlpHttpBridgeService extends Service {
-
+class NlpHttpBridgeService : LifecycleService() {
+    private lateinit var client: LocationClient
+    @Volatile private var lastLocation: Location? = null
+    private var activeListener: IchnaeaHttpServer.LocationResultListener? = null
     private static final int PORT = 4728;
     private static final String CHANNEL_ID = "nlp_http_bridge";
     private IchnaeaHttpServer httpServer;
