@@ -1,15 +1,21 @@
-package org.microg.nlp.bridge;
+package org.microg.nlp.bridge
 
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.Service;
-import android.content.Intent;
-import android.location.Location;
-import android.os.Build;
-import android.os.IBinder;
-import androidx.core.app.NotificationCompat;
-import java.io.IOException;
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Intent
+import android.location.Location
+import android.os.Build
+import android.os.Bundle
+import androidx.core.app.NotificationCompat
+import androidx.lifecycle.LifecycleService
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import org.microg.nlp.client.LocationClient
+import org.microg.nlp.service.api.Constants
+import org.microg.nlp.service.api.ILocationListener
+import org.microg.nlp.service.api.LocationRequest
+import java.io.IOException
+import java.util.UUID
 
 class NlpHttpBridgeService : LifecycleService() {
     private lateinit var client: LocationClient
