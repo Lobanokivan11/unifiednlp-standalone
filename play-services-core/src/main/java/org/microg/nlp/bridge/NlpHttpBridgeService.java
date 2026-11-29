@@ -1,0 +1,91 @@
+package org.microg.nlp.bridge;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.Service;
+import android.content.Intent;
+import android.location.Location;
+import android.os.Build;
+import android.os.IBinder;
+import androidx.core.app.NotificationCompat;
+import java.io.IOException;
+
+public class NlpHttpBridgeService extends Service {
+
+    private static final int PORT = 4728;
+    private static final String CHANNEL_ID = "nlp_http_bridge";
+    private IchnaeaHttpServer httpServer;
+    private volatile Location lastLocation;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        startForegroundNotification();
+        initUnifiedNlpBackends();
+
+        httpServer = new IchnaeaHttpServer(PORT, new IchnaeaHttpServer.LocationProviderCallback() {
+            @Override
+            public void requestFreshLocation(IchnaeaHttpServer.LocationResultListener listener) {
+                lastLocation = loc;
+                listener.onLocationReceived(loc);
+            }
+
+            @Override
+            public Location getLastKnownLocation() {
+                return lastLocation;
+            }
+        });
+
+        try {
+            httpServer.start();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void initUnifiedNlpBackends() {
+        
+    }
+
+    private void startForegroundNotification() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_ID,
+                    "UnifiedNlp HTTP Bridge",
+                    NotificationManager.IMPORTANCE_MIN
+            );
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            if (manager != null) {
+                manager.createNotificationChannel(channel);
+            }
+        }
+
+        Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setContentTitle("UnifiedNlp HTTP Bridge is working")
+                .setContentText("Port 127.0.0.1:" + PORT)
+                .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                .setPriority(NotificationCompat.PRIORITY_MIN)
+                .build();
+
+        startForeground(101, notification);
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        return START_STICKY;
+    }
+
+    @Override
+    public void onDestroy() {
+        if (httpServer != null) {
+            httpServer.stop();
+        }
+        super.onDestroy();
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+}
