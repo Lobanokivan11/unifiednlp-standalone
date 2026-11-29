@@ -237,6 +237,7 @@ ret=0
     rm -rf play-services-core/build
 
     cp -R . "$TMPDIR/"
+    chmod -R 777 "$TMPDIR"
 
     (
         cd "$TMPDIR"
