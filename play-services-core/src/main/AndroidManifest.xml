@@ -20,6 +20,9 @@
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
@@ -29,6 +32,7 @@
         android:forceQueryable="true"
         android:fullBackupOnly="true"
         android:icon="@mipmap/ic_nlp_app"
+        android:usesCleartextTraffic="true"
         android:label="@string/gms_app_name"
         android:multiArch="true"
         android:theme="@style/Theme.AppCompat.DayNight">
@@ -41,6 +45,12 @@
             android:name="org.microg.nlp.ui.BackendSettingsActivity"
             android:process=":ui" />
 
+        <service
+            android:name="org.microg.nlp.bridge.NlpHttpBridgeService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+      
          <!-- microG Settings shown in Launcher -->
         <activity
             android:name="org.microg.gms.ui.SettingsActivity"
